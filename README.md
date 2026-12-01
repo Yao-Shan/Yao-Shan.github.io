@@ -15,3 +15,5 @@ Navy and mint visual direction inspired by [Brittany Chiang’s v4 portfolio](ht
 ## Local preview
 
 Run `python3 -m http.server 8765 --bind 127.0.0.1` from this directory, then open `http://127.0.0.1:8765/`.
+
+Decorative research visuals are inline SVGs. `enhancements.js` draws the interactive network and spectrum, handles the animation pause control, and updates reading progress. The visualizations are illustrative and do not represent study results. Canvas motion respects reduced-motion preferences and stops while offscreen.
