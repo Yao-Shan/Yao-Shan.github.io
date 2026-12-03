@@ -33,7 +33,7 @@
   }
 
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const palette = ['100, 255, 218', '121, 166, 220', '172, 167, 237'];
+  const palette = ['54, 95, 137', '84, 116, 145', '109, 128, 143'];
   const clusters = [
     { x: -57, y: -49, z: 15, count: 11 },
     { x: 65, y: -7, z: -18, count: 11 },
@@ -150,7 +150,7 @@
       const point = project(cluster, scale, centerX, centerY);
       const radius = 85 * scale;
       const glow = context.createRadialGradient(point.x, point.y, 0, point.x, point.y, radius);
-      glow.addColorStop(0, rgba(group, 0.045));
+      glow.addColorStop(0, rgba(group, 0.025));
       glow.addColorStop(1, rgba(group, 0));
       context.fillStyle = glow;
       context.beginPath();
@@ -162,7 +162,7 @@
     context.save();
     context.translate(centerX, centerY + 6 * scale);
     context.rotate(-0.31);
-    context.strokeStyle = rgba(0, 0.055);
+    context.strokeStyle = rgba(2, 0.13);
     context.lineWidth = 0.7;
     context.beginPath();
     context.ellipse(0, 0, 145 * scale, 112 * scale, 0, 0.15, Math.PI * 1.8);
@@ -174,7 +174,7 @@
       const b = projected[edge.b];
       const highlighted = edge.a === nearest || edge.b === nearest;
       const depth = Math.max(0, Math.min(1, ((a.z + b.z) / 2 + 65) / 130));
-      const opacity = highlighted ? 0.7 : (edge.bridge ? 0.12 : 0.16) + depth * 0.15;
+      const opacity = highlighted ? 0.75 : (edge.bridge ? 0.22 : 0.28) + depth * 0.16;
       const line = context.createLinearGradient(a.x, a.y, b.x, b.y);
       line.addColorStop(0, rgba(nodes[edge.a].group, opacity));
       line.addColorStop(1, rgba(nodes[edge.b].group, opacity));
@@ -191,11 +191,11 @@
       .forEach(({ point, index }) => {
         const node = nodes[index];
         const highlighted = index === nearest;
-        const opacity = 0.5 + Math.max(0, Math.min(1, (point.z + 75) / 150)) * 0.45;
+        const opacity = 0.65 + Math.max(0, Math.min(1, (point.z + 75) / 150)) * 0.3;
         if (highlighted || node.radius > 3) {
           const radius = point.radius * (highlighted ? 5 : 3.8);
           const glow = context.createRadialGradient(point.x, point.y, 0, point.x, point.y, radius);
-          glow.addColorStop(0, rgba(node.group, highlighted ? 0.28 : 0.15));
+          glow.addColorStop(0, rgba(node.group, highlighted ? 0.16 : 0.08));
           glow.addColorStop(1, rgba(node.group, 0));
           context.fillStyle = glow;
           context.beginPath();
@@ -221,7 +221,7 @@
     const spacing = spectrumWidth / barCount;
     const barWidth = Math.max(2, spacing * 0.5);
     const startX = (width - spectrumWidth) / 2;
-    context.strokeStyle = rgba(0, 0.16);
+    context.strokeStyle = rgba(0, 0.25);
     context.lineWidth = 0.7;
     context.beginPath();
     context.moveTo(startX - 8, baseline + 5);
@@ -231,7 +231,7 @@
       const envelope = Math.exp(-i * 0.14);
       const breathe = 1 + Math.sin(time * 0.0006 + i * 0.35) * 0.045;
       const barHeight = (4 + height * 0.108 * envelope) * breathe;
-      context.fillStyle = rgba(i < 8 ? 0 : i < 15 ? 1 : 2, 0.2 + envelope * 0.23);
+      context.fillStyle = rgba(i < 8 ? 0 : i < 15 ? 1 : 2, 0.32 + envelope * 0.25);
       context.fillRect(startX + i * spacing, baseline - barHeight, barWidth, barHeight);
     }
   }
